@@ -1,0 +1,68 @@
+# Geinel Niño A. Dungao
+
+> Robotics Software Engineer at Cornersteel Systems Corporation, Chief Technology Officer of Seekers Guild, and Full-Stack Developer at iSkolar. 2x Claude Certified (Anthropic). IT student based in Metro Manila, Philippines. Works across robotics, embedded systems, full-stack web, IoT, cloud, and AI.
+
+Portfolio: https://geinel-dungao.me/
+LinkedIn: https://www.linkedin.com/in/geineldungao/
+GitHub: https://github.com/wolfsenberg
+Email: geineldungao012@gmail.com
+Also known as: Geinel Dungao, Geinel Nino Dungao, wolfsenberg
+
+## Summary
+
+Geinel began competing in robotics and research in seventh grade and now works as a Robotics Software Engineer with a background in full-stack development, software architecture, and technology leadership. The work ranges from web applications and backend services to embedded software and the integration of sensors, actuators, and robotic systems, with interests in cloud computing and artificial intelligence. Geinel mentors and contributes to developer communities in the Philippines.
+
+## Experience
+
+- Robotics Software Engineer, Cornersteel Systems Corporation (Sep 2026 - present): software for robotic systems; motion control, sensor integration, hardware communication; research, prototyping, and simulation of robotic arm performance.
+- Full-Stack Developer, iSkolar (Sep 2026 - present): frontend and backend web applications, feature development, service integration, usability.
+- Chief Technology Officer, Seekers Guild (Aug 2026 - present): technical planning; software architecture, development, and deployment; works with technical consultants on solution evaluation and priorities.
+- Full-Stack Developer, CyberPH (Jun 2026 - Oct 2026): led design and development of Packet Capture, a web-based Capture the Flag platform for network security challenges.
+- Full-Stack Web & IoT Developer Intern, Cornersteel Systems Corporation (Mar 2026 - Jun 2026): web-based RFID access control system; ESP32 firmware; MQTT integration with backend services.
+- IoT Developer Intern, Cornersteel Systems Corporation (Jul 2025 - Sep 2025): LiDAR prototype with Arduino and Python for mapping, object detection, and live sensor visualization.
+
+## Selected projects
+
+- SENTINEL (2026): web-based RFID door-lock access control system for Comfac Global Group. Arduino, C++, MQTT, Next.js, PHP.
+- Packet Capture (2026): cybersecurity CTF platform built in partnership with Macquarie University, Sydney. Next.js, TypeScript, Python, PostgreSQL.
+- SaloMed (2026): healthcare savings and remittance platform for families and OFWs. Presented at Rise In APAC Stellar Hackathon.
+- LINGAP (2026): aid governance and records platform. Presented at Build on Stellar Philippines Hackathon 2026.
+- SurroundSense (2025): Arduino and Python LiDAR application for real-time mapping and object detection.
+- AWS Build Over Nights: Kiro x Quick Hackathon website (2026), TEDxPUP official website (2026), GDG PUP Nexus (2026), AWS Cloud Club PUP website (2026), Municipal website of Atimonan, Quezon (2025), Project Zero job platform (2025).
+- Early robotics and Arduino research: RFID report-card tracker (2023), RFID passport verification (2019), Project Yú fish-finding robot (2019), Project Talakinesis motion-activated lighting (2019).
+
+## Community and leadership
+
+- Creatives, Office of Creative Services, AWS User Group e:Novators Philippines (2025 - present)
+- Technical Project Manager, Development Team, AWS Cloud Club PUP (2025 - 2026)
+- Cloud Computing & Infrastructure Team (2024 - 2026) and Logistics (2024 - 2025), AWS Cloud Club PUP
+- Compliance Analyst (2025 - 2026) and Curriculum Analyst (2024 - 2025), Cloud Solutions Team, Google Developer Groups on Campus PUP; delivered a session on deploying web apps with Google Cloud Platform
+- Cloud Computing Department, PUP Microsoft Student Community (2024 - 2026)
+- Robotics Competitor & Researcher, Taguig Robotics Team (2017 - 2020): International Robot Olympiad, FIRA Roboworld Cup Philippine Open
+
+## Certifications
+
+- Claude Certified Developer - Foundations (Anthropic)
+- Claude Certified Associate - Foundations (Anthropic)
+- TESDA National Certificate III in Visual Graphic Design
+- TESDA National Certificate II in Computer Systems Servicing
+
+## Education
+
+- Mapúa University: BS Information Technology (in progress)
+- Polytechnic University of the Philippines: Diploma in Information Technology (2023 - 2026)
+- DataCamp: scholar, AI, machine learning, data science, and cloud computing (2025 - 2026)
+
+## Selected awards
+
+- 2nd Place, Zero to Agent: Manila, Vercel Mini Hackathon (2026)
+- 2nd Place, GDG PUP Build with AI Hackathon (2026)
+- 3rd Place, Arduino Day Philippines 2026: Arduinnovation
+- Top 5, Stellar Bootcamp (2026); Top 6, Build on Stellar Philippines Hackathon (2026)
+- 1st Place, Summer Sumo Games and Youth Robotics Competition, Robot in Movie (2019)
+- 2nd Place, International Robot Olympiad Preliminary, Robot in Movie (2019)
+- 3rd Place, FIRA Roboworld Cup Philippine Open, Robot Rugby U19 (2019)
+
+## Skills
+
+Robotics, motion control, sensor integration, embedded software, ESP32, Arduino, LiDAR, MQTT, C, C++, Python, TypeScript, SQL, Next.js, Laravel, Tailwind, Docker, AWS, Google Cloud, Claude and prompt engineering, software architecture, project management, photography, video and photo editing. Languages: English, Filipino.
