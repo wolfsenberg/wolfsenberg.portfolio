@@ -3,7 +3,7 @@
 <hr>
 
 <p align="center">
-  A personal portfolio for web, IoT, community, and creative technology work.
+  A personal portfolio for robotics, full-stack, IoT, cloud, and creative technology work.
 </p>
 
 <p align="center">
@@ -22,15 +22,16 @@
   <a href="https://geinel-dungao.me/"><img src="public/assets/social/website_thumbnail.png" alt="Preview of Geinel Dungao’s portfolio" width="800"></a>
 </p>
 
-I'm Geinel, an Information Technology student at the Polytechnic University of the Philippines. This site collects the projects I've built and the teams I've worked with, from RFID hardware and web dashboards to hackathon websites and creative work.
+I'm Geinel, a Robotics Software Engineer at Cornersteel Systems Corporation, CTO of Seekers Guild, full-stack developer at iSkolar, and an IT student at Mapúa University. This site collects the projects I've built and the teams I've worked with, from robotics and RFID hardware to web platforms, hackathon builds, and creative work.
 
 ## Features
 
-- **Technical experience and projects** — Web, IoT, cloud, and cybersecurity work, with project details and galleries.
-- **Leadership and community work** — Contributions to AWS Cloud Club PUP, GDG PUP, AWSUG e:Novators Philippines, and Seekers Guild.
-- **Achievements and education** — Awards by year, certifications, academic background, and a photo record of events and builds.
+- **Technical experience and projects** — Robotics, full-stack web, IoT, cloud, and cybersecurity work, with project details and galleries.
+- **Leadership and community work** — Contributions to AWS Cloud Club PUP, GDG PUP, AWSUG e:Novators Philippines, PUP Microsoft Student Community, and the Taguig Robotics Team.
+- **Achievements and education** — Awards by year, certifications (including two Claude certifications from Anthropic), academic background, and a photo record of events and builds.
 - **Curriculum vitae** — Read the CV on the site or download it as a PDF.
 - **Light and dark modes** — Switch themes using the site controls. Your choice is saved in the browser.
+- **Search and AI discoverability** — Structured profile data, a sitemap, and an [`llms.txt`](public/llms.txt) profile so search engines and AI assistants can read the portfolio.
 
 ## Screenshots
 
@@ -86,6 +87,8 @@ bash deploy-cloudshell.sh --project PROJECT_ID
 | [`public/index.html`](public/index.html) | Portfolio content and page structure |
 | [`public/styles.css`](public/styles.css) | Layout, typography, and themes |
 | [`public/main.js`](public/main.js) | Project data and browser interactions |
+| [`public/llms.txt`](public/llms.txt) | Plain-text profile for AI assistants |
+| [`public/robots.txt`](public/robots.txt), [`public/sitemap.xml`](public/sitemap.xml) | Crawler rules and sitemap |
 | [`public/assets/`](public/assets/) | Project images, photos, favicons, and CV files |
 | [`scripts/`](scripts/) | Image conversion and favicon tools |
 | [`Dockerfile`](Dockerfile) | Container image definition |
