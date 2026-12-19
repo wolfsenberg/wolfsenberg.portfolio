@@ -13,10 +13,16 @@
 </p>
 
 <p align="center">
-  <a href="https://geinel-dungao.me/">Visit the portfolio</a>
+  <a href="https://geinel-dungao.me/">Live portfolio</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#getting-started">Run locally</a>
 </p>
 
-I'm Geinel, an Information Technology student at the Polytechnic University of the Philippines. I use this site to document what I build, where I contribute, and how my work has evolved across software, hardware, and multimedia.
+<p align="center">
+  <a href="https://geinel-dungao.me/"><img src="public/assets/social/website_thumbnail.png" alt="Preview of Geinel Dungao’s portfolio" width="800"></a>
+</p>
+
+I'm Geinel, an Information Technology student at the Polytechnic University of the Philippines. This site collects the projects I've built and the teams I've worked with, from RFID hardware and web dashboards to hackathon websites and creative work.
 
 ## Features
 
@@ -28,9 +34,23 @@ I'm Geinel, an Information Technology student at the Polytechnic University of t
 
 ## Screenshots
 
-[<img src="public/assets/social/website_thumbnail.png" alt="Preview of Geinel Dungao’s portfolio" width="800">](public/assets/social/website_thumbnail.png)
+Select a preview to see the full image. More project details are available in the [live portfolio](https://geinel-dungao.me/#projects).
+
+| SENTINEL | SaloMed |
+| --- | --- |
+| [<img src="public/assets/projects/sentinel/SENTINEL1.webp" alt="SENTINEL RFID access control dashboard" width="400">](public/assets/projects/sentinel/SENTINEL1.webp) | [<img src="public/assets/projects/salomed/SALOMED1.webp" alt="SaloMed healthcare savings interface" width="400">](public/assets/projects/salomed/SALOMED1.webp) |
+| RFID door access with real-time monitoring and attendance tracking. | Healthcare savings and remittances for families and overseas Filipino workers. |
+| **AWS Build Over Nights** | **SurroundSense** |
+| [<img src="public/assets/projects/build_over.webp" alt="AWS Build Over Nights hackathon website" width="400">](public/assets/projects/build_over.webp) | [<img src="public/assets/projects/surroundsense/SURROUNDSENSE2D.webp" alt="SurroundSense two-dimensional LiDAR map" width="400">](public/assets/projects/surroundsense/SURROUNDSENSE2D.webp) |
+| Hackathon website for registration, schedules, and participant resources. | Arduino and Python application for live LiDAR mapping and object detection. |
 
 ## Getting started
+
+| Option | Use it to | Requirements |
+| --- | --- | --- |
+| [Live portfolio](https://geinel-dungao.me/) | Browse projects and view the CV | A web browser |
+| [Run from source](#run-from-source) | Work on the site locally | Node.js 20 or later |
+| [Deploy to Google Cloud Run](#deploy-to-google-cloud-run) | Deploy a hosted copy | Google Cloud project and Cloud Shell access |
 
 ### Run from source
 
