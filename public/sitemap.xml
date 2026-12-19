@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://geinel-dungao.me/</loc>
-    <lastmod>2026-08-25</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://geinel-dungao.me/assets/profile-frames/geinel_longhair.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://geinel-dungao.me/assets/social/website_thumbnail.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://geinel-dungao.me/llms.txt</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>
