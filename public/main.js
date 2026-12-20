@@ -177,7 +177,10 @@ document.addEventListener("DOMContentLoaded", () => {
       type: "Project",
       featured: false,
       fullDescription: "A selected photo-editing portfolio showing visual work for events, communities, and personal creative projects. Color, layout, retouching, and social-ready edits in one archive.",
-      images: [{ src: "./gallery/photo-portfolio.webp", alt: "Photo editing project portfolio collage" }]
+      images: [
+        { src: "./gallery/photo-portfolio.webp", alt: "Photo editing project portfolio collage" },
+        { src: "./gallery/spiderman-edit.webp", alt: "Spider-Man photo edit", width: 1800, height: 562 }
+      ]
     },
     lingap: {
       title: "Ledger for Integrity, Need-based Giving, Aid Provenance, and Protection (LINGAP)",
@@ -473,6 +476,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!creativeProjects) return;
 
     creativeProjectEntries.forEach(([id, project]) => {
+      const detailImage = project.images[1];
       const card = document.createElement("button");
       card.type = "button";
       card.className = "featured-project creative-project-card";
@@ -488,6 +492,11 @@ document.addEventListener("DOMContentLoaded", () => {
           <h3>${project.title}</h3>
           <p>${project.fullDescription}</p>
           ${projectTechStack(project)}
+          ${detailImage ? `
+            <span class="creative-project-detail">
+              <img src="${detailImage.src}" alt="${detailImage.alt}" width="${detailImage.width}" height="${detailImage.height}" loading="lazy" decoding="async">
+            </span>
+          ` : ""}
         </span>
       `;
       card.addEventListener("click", () => openProjectModal(id));
@@ -499,6 +508,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const fieldNotesGrid = document.getElementById("field-notes-grid");
   const fieldFrames = [
+    { id: "35", file: "35_STARTUPWEEK.webp", w: 1800, h: 3198, c: 1, s: 4, r: 1, mt: 0, ms: 13, mmt: 0, scale: 0.96 },
+    { id: "36", file: "36_FLMNOV.webp", w: 1800, h: 3198, c: 6, s: 2, r: 1, mt: 46, ms: 7, mmt: 32, scale: 1.12 },
+    { id: "37", file: "37_DEVTEAM.webp", w: 1800, h: 3199, c: 9, s: 3, r: 1, mt: 74, ms: 8, mmt: 4 },
+    { id: "38", file: "38_BUILDOVER.webp", w: 1800, h: 3198, c: 2, s: 3, r: 2, mt: 0, ms: 12, mmt: 20, scale: 0.91 },
+    { id: "39", file: "39_FLMSEPT.webp", w: 1463, h: 2304, c: 6, s: 4, r: 2, mt: 22, ms: 14, mmt: 6, scale: 0.88 },
+    { id: "40", file: "40_BYC.webp", w: 1237, h: 2048, c: 11, s: 2, r: 2, mt: 80, ms: 6, mmt: 36, scale: 0.86 },
     { id: "1", file: "1_KIRO_FINALE.webp", w: 1170, h: 2080, c: 1, s: 4, r: 1, mt: 0, ms: 2, mmt: 0 },
     { id: "2", file: "2_WITH_BRYL.webp", w: 1170, h: 2080, c: 6, s: 2, r: 1, mt: 78, ms: 2, mmt: 22 },
     { id: "3", file: "3_APAC.webp", w: 1170, h: 2080, c: 9, s: 4, r: 1, mt: 18, ms: 4, mmt: 12 },
@@ -556,10 +571,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const spreads = [
       fieldFrames.slice(0, 6),
-      fieldFrames.slice(6, 14),
-      fieldFrames.slice(14, 23),
-      fieldFrames.slice(23, 29),
-      fieldFrames.slice(29)
+      fieldFrames.slice(6, 12),
+      fieldFrames.slice(12, 20),
+      fieldFrames.slice(20, 29),
+      fieldFrames.slice(29, 35),
+      fieldFrames.slice(35)
     ];
 
     spreads.forEach((spreadFrames, spreadIndex) => {
