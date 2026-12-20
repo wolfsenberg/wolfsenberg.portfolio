@@ -134,26 +134,6 @@ async function getGcsAccessToken() {
   return gcsTokenCache.token;
 }
 
-async function fetchGcsObjectMetadata(assetPath) {
-  const token = await getGcsAccessToken();
-  const objectName = encodeURIComponent(assetPath);
-  const response = await fetch(
-    `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(assetBucketName)}/o/${objectName}?fields=contentType,cacheControl,etag,updated,name`,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`
-      }
-    }
-  );
-
-  if (response.status === 404) return null;
-  if (!response.ok) {
-    throw new Error(`Failed to load asset metadata: ${response.status}`);
-  }
-
-  return response.json();
-}
-
 app.get("/assets/*", async (req, res, next) => {
   const assetPath = normalizeAssetPath(req.params[0]);
   if (!assetPath) {
@@ -178,12 +158,9 @@ app.get("/assets/*", async (req, res, next) => {
   }
 
   try {
-    const metadata = await fetchGcsObjectMetadata(assetPath);
-    if (!metadata) {
-      res.status(404).json({ error: "Asset not found." });
-      return;
-    }
-
+    // One request: the media download already carries content type, ETag and
+    // Last-Modified. Authenticated GCS downloads report "private, max-age=0",
+    // so the browser cache lifetime is set here instead.
     const token = await getGcsAccessToken();
     const objectName = encodeURIComponent(assetPath);
     const response = await fetch(
@@ -204,10 +181,13 @@ app.get("/assets/*", async (req, res, next) => {
       throw new Error(`Failed to stream asset: ${response.status}`);
     }
 
-    if (metadata.contentType) res.type(metadata.contentType);
-    if (metadata.cacheControl) res.setHeader("Cache-Control", metadata.cacheControl);
-    if (metadata.etag) res.setHeader("ETag", metadata.etag);
-    if (metadata.updated) res.setHeader("Last-Modified", metadata.updated);
+    const contentType = response.headers.get("content-type");
+    if (contentType) res.type(contentType);
+    res.setHeader("Cache-Control", "public, max-age=604800");
+    const etag = response.headers.get("etag");
+    if (etag) res.setHeader("ETag", etag);
+    const lastModified = response.headers.get("last-modified");
+    if (lastModified) res.setHeader("Last-Modified", lastModified);
 
     if (!response.body) {
       throw new Error("Asset response body was empty.");
