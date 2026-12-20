@@ -462,7 +462,7 @@ html[data-theme="dark"] .theme-icon-sun {
 
 .hero-title-block {
   grid-column: 1 / span 7;
-  padding-top: 26px;
+  padding-top: 30px;
 }
 
 .section-kicker {
@@ -578,6 +578,7 @@ html[data-theme="dark"] .theme-icon-sun {
 .hero-ledger {
   grid-column: 8 / -1;
   margin-top: 34px;
+  align-self: end;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid var(--line-strong);
@@ -1306,6 +1307,7 @@ html[data-theme="dark"] .theme-icon-sun {
 
 .meta-list.hero-contact {
   grid-column: 1 / span 5;
+  margin-top: -10px;
 }
 
 .scope-strip {
@@ -3191,6 +3193,11 @@ html[data-theme="dark"] .theme-icon-sun {
     border-right: 0;
   }
 
+  .meta-list.hero-contact li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    border-right: 0;
+  }
+
   .hero-ledger {
     grid-column: 5 / -1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3335,7 +3342,7 @@ html[data-theme="dark"] .theme-icon-sun {
   .meta-list.hero-contact {
     grid-column: 1 / span 3;
     grid-template-columns: 1fr;
-    margin-top: 26px;
+    margin-top: 16px;
   }
 
   .hero-ledger {
@@ -3806,6 +3813,11 @@ html[data-theme="dark"] .theme-icon-sun {
   }
 
   .meta-list.hero-contact li:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .meta-list.hero-contact li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
     border-right: 0;
   }
 }
