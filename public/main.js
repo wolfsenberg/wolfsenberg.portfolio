@@ -1,5 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
   const base = window.ASSET_BASE || "/assets";
+  // Grid and card images load 480/960px thumbnails (npm run assets:thumbs);
+  // full-size originals are only fetched by the modal and the photo viewer.
+  const thumbWidths = [480, 960];
+  const responsiveImage = (src, sizes) => {
+    if (!src.startsWith(`${base}/`) || src.startsWith(`${base}/thumbs/`)) return "";
+    const stem = src.slice(base.length + 1).replace(/\.[^./]+$/, "");
+    const srcset = thumbWidths.map((width) => `${encodeURI(`${base}/thumbs/${stem}-${width}.webp`)} ${width}w`).join(", ");
+    return `srcset="${srcset}" sizes="${sizes}"`;
+  };
 
   const projectsData = {
     sentinel: {
@@ -415,7 +424,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function projectMedia(project) {
     if (project.images.length > 0) {
-      return `<img src="${project.images[0].src}" alt="${project.images[0].alt}" loading="lazy" decoding="async">`;
+      return `<img src="${project.images[0].src}" ${responsiveImage(project.images[0].src, "(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 440px")} alt="${project.images[0].alt}" loading="lazy" decoding="async">`;
     }
     return `<span>${projectInitials(project.shortTitle || project.title)}</span>`;
   }
@@ -494,7 +503,7 @@ document.addEventListener("DOMContentLoaded", () => {
           ${projectTechStack(project)}
           ${detailImage ? `
             <span class="creative-project-detail">
-              <img src="${detailImage.src}" alt="${detailImage.alt}" width="${detailImage.width}" height="${detailImage.height}" loading="lazy" decoding="async">
+              <img src="${detailImage.src}" ${responsiveImage(detailImage.src, "(max-width: 860px) 100vw, 60vw")} alt="${detailImage.alt}" width="${detailImage.width}" height="${detailImage.height}" loading="lazy" decoding="async">
             </span>
           ` : ""}
         </span>
@@ -595,7 +604,7 @@ document.addEventListener("DOMContentLoaded", () => {
         figure.style.setProperty("--frame-scale", frame.scale || 1);
         figure.innerHTML = `
           <button class="field-frame-button" type="button" aria-label="Open ${frameAlt(frame)}">
-            <img src="${base}/flex-images/${frame.file}" alt="${frameAlt(frame)}" width="${frame.w}" height="${frame.h}" loading="${index < 4 ? "eager" : "lazy"}" decoding="async">
+            <img src="${base}/flex-images/${frame.file}" ${responsiveImage(`${base}/flex-images/${frame.file}`, `(max-width: 860px) 50vw, ${Math.ceil(frame.s * 110)}px`)} alt="${frameAlt(frame)}" width="${frame.w}" height="${frame.h}" loading="${index < 4 ? "eager" : "lazy"}" decoding="async">
           </button>
         `;
         figure.querySelector("button").addEventListener("click", () => openFieldViewer(index));

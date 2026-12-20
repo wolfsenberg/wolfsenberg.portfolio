@@ -80,6 +80,7 @@ bash deploy-cloudshell.sh --project PROJECT_ID
 | `npm run check` | Check the syntax of `server.js` |
 | `npm run assets:webp` | Convert portfolio images to WebP |
 | `npm run assets:favicons` | Generate favicons |
+| `npm run assets:thumbs` | Generate 480px and 960px thumbnails for grid and card images (run after adding photos) |
 
 | Path | What it contains |
 | --- | --- |
