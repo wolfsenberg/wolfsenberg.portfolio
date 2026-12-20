@@ -1,7 +1,8 @@
 .git
-node_modules
-.playwright-mcp
-bryllim-full.png
-bryllim-snapshot*.md
-live.html
+node_modules/
+.playwright-mcp/
+tmp/
+*.log
+.env
+.gemini-key.tmp
 README.md
