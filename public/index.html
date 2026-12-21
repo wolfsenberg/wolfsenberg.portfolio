@@ -139,8 +139,18 @@
         loader.classList.add("is-hidden");
         setTimeout(() => loader.remove(), 400);
       };
-      window.addEventListener("load", hideLoader, { once: true });
-      setTimeout(hideLoader, 4000);
+      // Show the page as soon as the HTML is ready and the small web fonts
+      // have arrived; never wait for images, never longer than 1.5 seconds.
+      const ready = () => {
+        const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+        Promise.race([fonts, new Promise((resolve) => setTimeout(resolve, 900))]).then(hideLoader);
+      };
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", ready, { once: true });
+      } else {
+        ready();
+      }
+      setTimeout(hideLoader, 1500);
     })();
   </script>
   <style>
@@ -166,6 +176,9 @@
     }
   </style>
   <noscript><style>.page-loader { display: none; }</style></noscript>
+  <link rel="preload" href="/fonts/plunct.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/sf-pro-display-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/sf-pro-display-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/png" sizes="32x32" href="__ASSET_BASE_URL__/favicons/favicon-32x32.png?v=20260825">
   <link rel="icon" type="image/png" sizes="16x16" href="__ASSET_BASE_URL__/favicons/favicon-16x16.png?v=20260825">
@@ -691,9 +704,9 @@
         data-src="/cv/curriculum-vitae.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH"
       ></iframe>
       <div class="cv-page-stack" aria-label="Geinel Ni&ntilde;o A. Dungao Curriculum Vitae pages">
-        <img src="__ASSET_BASE_URL__/cv/pages/curriculum-vitae-page-01.webp" alt="Curriculum Vitae page 1 of 3" loading="lazy" decoding="async">
-        <img src="__ASSET_BASE_URL__/cv/pages/curriculum-vitae-page-02.webp" alt="Curriculum Vitae page 2 of 3" loading="lazy" decoding="async">
-        <img src="__ASSET_BASE_URL__/cv/pages/curriculum-vitae-page-03.webp" alt="Curriculum Vitae page 3 of 3" loading="lazy" decoding="async">
+        <img data-src="__ASSET_BASE_URL__/cv/pages/curriculum-vitae-page-01.webp" alt="Curriculum Vitae page 1 of 3" loading="lazy" decoding="async">
+        <img data-src="__ASSET_BASE_URL__/cv/pages/curriculum-vitae-page-02.webp" alt="Curriculum Vitae page 2 of 3" loading="lazy" decoding="async">
+        <img data-src="__ASSET_BASE_URL__/cv/pages/curriculum-vitae-page-03.webp" alt="Curriculum Vitae page 3 of 3" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
