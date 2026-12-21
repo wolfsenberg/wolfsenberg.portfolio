@@ -1,3 +1,4 @@
+import compression from "compression";
 import express from "express";
 import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
@@ -27,6 +28,9 @@ let gcsTokenCache = {
   expiresAt: 0
 };
 app.disable("x-powered-by");
+// Compress text responses (HTML, CSS, JS, JSON, SVG). Images and WOFF2
+// fonts are already compressed and are skipped by the filter.
+app.use(compression());
 app.set("trust proxy", 1);
 app.use((_req, res, next) => {
   res.locals.cspNonce = randomBytes(16).toString("base64");
@@ -203,7 +207,13 @@ app.use(
   express.static(publicDir, {
     extensions: ["html"],
     index: false,
-    maxAge: process.env.NODE_ENV === "production" ? "1h" : 0
+    maxAge: process.env.NODE_ENV === "production" ? "1h" : 0,
+    setHeaders: (res, filePath) => {
+      // Fonts never change under the same name: let browsers keep them.
+      if (filePath.endsWith(".woff2")) {
+        res.setHeader("Cache-Control", "public, max-age=2592000, immutable");
+      }
+    }
   })
 );
 

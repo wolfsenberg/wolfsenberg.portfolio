@@ -604,7 +604,7 @@ document.addEventListener("DOMContentLoaded", () => {
         figure.style.setProperty("--frame-scale", frame.scale || 1);
         figure.innerHTML = `
           <button class="field-frame-button" type="button" aria-label="Open ${frameAlt(frame)}">
-            <img src="${base}/flex-images/${frame.file}" ${responsiveImage(`${base}/flex-images/${frame.file}`, `(max-width: 860px) 50vw, ${Math.ceil(frame.s * 110)}px`)} alt="${frameAlt(frame)}" width="${frame.w}" height="${frame.h}" loading="${index < 4 ? "eager" : "lazy"}" decoding="async">
+            <img src="${base}/flex-images/${frame.file}" ${responsiveImage(`${base}/flex-images/${frame.file}`, `(max-width: 860px) 50vw, ${Math.ceil(frame.s * 110)}px`)} alt="${frameAlt(frame)}" width="${frame.w}" height="${frame.h}" loading="lazy" decoding="async">
           </button>
         `;
         figure.querySelector("button").addEventListener("click", () => openFieldViewer(index));
@@ -817,6 +817,10 @@ document.addEventListener("DOMContentLoaded", () => {
     window.clearTimeout(cvUnlockTimer);
     cvLastFocused = document.activeElement;
     if (cvFrame && !cvPageStackQuery.matches && !cvFrame.getAttribute("src")) cvFrame.src = cvFrame.dataset.src;
+    cvViewer.querySelectorAll("img[data-src]").forEach((img) => {
+      img.src = img.dataset.src;
+      img.removeAttribute("data-src");
+    });
 
     lockCvScroll();
     setCvPageInert(true);
