@@ -862,7 +862,7 @@ html[data-theme="dark"] .theme-icon-sun {
   border: 0;
   background: transparent;
   filter: grayscale(var(--tone-gray)) contrast(var(--tone-contrast));
-  transition: filter 180ms var(--ease-out), opacity 180ms var(--ease-out);
+  transition: opacity 180ms var(--ease-out);
 }
 
 .field-frame figcaption {
@@ -988,7 +988,7 @@ html[data-theme="dark"] .theme-icon-sun {
   min-height: inherit;
   object-fit: contain;
   filter: grayscale(var(--tone-gray)) contrast(var(--tone-contrast)) saturate(0.92);
-  transition: filter 180ms var(--ease-out), opacity 180ms var(--ease-out);
+  transition: opacity 180ms var(--ease-out);
 }
 
 .project-media span {
@@ -4379,5 +4379,536 @@ main p {
   .hero-actions .button {
     width: auto;
     padding-inline: 14px;
+  }
+}
+
+/* Project cards open a case study. The label is a paper tag taped onto the
+   corner of the screenshot: always visible, so it works without hover;
+   on hover it simply flips to ink. No motion. */
+.project-media {
+  position: relative;
+  container-type: size;
+}
+
+/* The screenshot box takes the picture's own shape (--shot-ratio, set once
+   by main.js when the picture arrives) and is sized by container units, so
+   it fits the frame at every width without any script on resize. Before the
+   picture arrives it holds a 16:9 placeholder, so nothing jumps. */
+.project-shot {
+  --shot-ratio: 1.7778;
+  position: relative;
+  display: block;
+  width: min(100cqw, calc(100cqh * var(--shot-ratio)));
+  max-width: none;
+  aspect-ratio: var(--shot-ratio);
+  line-height: 0;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.project-shot.is-ready {
+  background: transparent;
+}
+
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.project-shot.is-ready img {
+  opacity: 1;
+}
+
+/* A picture that fails to load leaves a plain ink frame, never a broken icon. */
+.project-shot.is-missing {
+  background: var(--ink);
+}
+
+.project-shot.is-missing img {
+  visibility: hidden;
+}
+
+.project-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 6px 11px 5px;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Plunct", var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow:
+    0.016em 0 0 currentColor,
+    0 0.016em 0 currentColor;
+  border: 1px solid transparent;
+  border-image: var(--crayon-strong) 8 / 2 / 0 round;
+  transform: rotate(-2.5deg);
+  pointer-events: none;
+  transition: color 160ms var(--ease-out);
+}
+
+/* A strip of tape holding the tag on. */
+.project-tag::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 34px;
+  height: 12px;
+  margin-left: -17px;
+  background: color-mix(in srgb, var(--paper) 62%, transparent);
+  transform: rotate(4deg);
+}
+
+/* The ink side of the tag is a layer under the text that fades in, so the
+   flip is one smooth opacity change instead of a hard swap. Hover only on
+   devices that really hover, so a tap never leaves the tag stuck dark. */
+.project-tag::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--ink);
+  border: 1px solid transparent;
+  border-image: var(--crayon-inverse) 8 / 2 / 0 round;
+  opacity: 0;
+  transition: opacity 160ms var(--ease-out);
+}
+
+.featured-project:focus-visible .project-tag {
+  color: var(--paper);
+}
+
+.featured-project:focus-visible .project-tag::after {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .featured-project:hover .project-tag {
+    color: var(--paper);
+  }
+
+  .featured-project:hover .project-tag::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-tag,
+  .project-tag::after,
+  .project-shot img {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .project-tag {
+    top: 10px;
+    right: 10px;
+    padding: 5px 9px 4px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Project pop-up: a notebook page. The sheet carries the pen grid and a
+   crayon edge, the screenshot is taped in, and every control is drawn in
+   the same crayon and Plunct hand as the rest of the site. */
+.modal-overlay.active {
+  animation: modal-overlay-in 200ms var(--ease-out);
+}
+
+.modal-overlay.active .project-modal {
+  animation: modal-sheet-in 260ms var(--ease-out);
+}
+
+@keyframes modal-overlay-in {
+  from { opacity: 0; }
+}
+
+@keyframes modal-sheet-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+.project-modal {
+  padding: clamp(24px, 4vw, 40px);
+  background: var(--pen-grid) 0 0 / 480px 480px, var(--paper);
+  border: 1px solid transparent;
+  border-image: var(--crayon-strong) 8 / 2.6 / 0 round;
+  overscroll-behavior: contain;
+}
+
+.project-modal .modal-kicker {
+  align-items: baseline;
+}
+
+.project-modal h2 {
+  margin: 16px 0 18px;
+  text-wrap: balance;
+}
+
+.project-modal > p {
+  max-width: none;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+/* Close: the same hand-lettered paper label as the menu and the card tags. */
+.project-modal .modal-close {
+  top: clamp(14px, 2.4vw, 22px);
+  right: clamp(14px, 2.4vw, 22px);
+  min-height: 44px;
+  padding: 9px 16px 8px;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Plunct", var(--font-main);
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-shadow:
+    0.016em 0 0 currentColor,
+    0 0.016em 0 currentColor;
+  border: 1px solid transparent;
+  border-image: var(--crayon-strong) 8 / 2 / 0 round;
+  transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+/* Stack: the site's sans labels, boxed in crayon. */
+.project-modal .tag-list {
+  gap: 8px;
+}
+
+.project-modal .tag-list span {
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-image: var(--crayon-strong) 8 / 2 / 0 round;
+}
+
+/* The picture stage keeps one shape while pictures change, so the sheet
+   never jumps. Each picture is its own print, cut to the picture's shape
+   (--photo-ratio) and taped down; prints cross-fade inside the stage. */
+.project-modal .modal-images {
+  margin: 30px 0 22px;
+}
+
+.modal-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: min(460px, 58dvh);
+  margin-inline: auto;
+  container-type: size;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.modal-layer {
+  --photo-ratio: 1.7778;
+  position: absolute;
+  inset: 0;
+  width: min(100cqw, calc(100cqh * var(--photo-ratio)));
+  height: auto;
+  aspect-ratio: var(--photo-ratio);
+  margin: auto;
+  background: var(--paper);
+  border: 1px solid transparent;
+  border-image: var(--crayon-strong) 8 / 2 / 0 round;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 280ms var(--ease-out), visibility 0s linear 280ms;
+}
+
+.modal-layer.is-front {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 280ms var(--ease-out), visibility 0s;
+}
+
+.modal-layer::before,
+.modal-layer::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  z-index: 1;
+  width: 58px;
+  height: 18px;
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  border: 1px solid transparent;
+  border-image: var(--crayon-soft) 8 / 2 / 0 round;
+  pointer-events: none;
+}
+
+.modal-layer::before {
+  left: 14px;
+  transform: rotate(-4deg);
+}
+
+.modal-layer::after {
+  right: 14px;
+  transform: rotate(3deg);
+}
+
+.project-modal .modal-layer img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+
+/* Shown only when a picture is slow (after a short delay) or missing. */
+.modal-frame-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-family: "Plunct", var(--font-main);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+  pointer-events: none;
+}
+
+.modal-frame.is-loading .modal-frame-status,
+.modal-frame.is-missing .modal-frame-status {
+  opacity: 1;
+}
+
+.modal-frame.is-loading .modal-frame-status {
+  animation: modal-status-breathe 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes modal-status-breathe {
+  from { opacity: 0.35; }
+  to { opacity: 0.9; }
+}
+
+/* Slider: crayon buttons with hand-drawn arrows, and a crayon rail that
+   inks in as you move through the pictures. Always visible. */
+.project-modal .modal-image-controls,
+.project-modal .modal-image-controls[hidden] {
+  width: min(100%, 560px);
+  margin: 16px auto 0;
+  grid-template-columns: 38px minmax(0, 1fr) 38px;
+  gap: 14px;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.project-modal .modal-image-controls[hidden] {
+  display: none;
+}
+
+.project-modal .modal-image-controls .media-slider-button {
+  display: inline-grid;
+  width: 38px;
+  height: 38px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid transparent;
+  border-image: var(--crayon-strong) 8 / 2 / 0 round;
+  transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.project-modal .modal-image-controls .media-slider-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.project-modal .modal-image-controls .media-slider-button path {
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.project-modal .modal-image-controls .media-slider-button:active,
+.project-modal .modal-close:active {
+  transform: scale(0.95);
+}
+
+.project-modal .modal-image-controls .media-slider-track {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+}
+
+.modal-rail {
+  --rail-progress: 0;
+  position: relative;
+  display: block;
+  min-width: 0;
+  height: 28px;
+}
+
+.modal-rail::before,
+.modal-rail-ink {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 0;
+  margin-top: -1px;
+  border-top: 2px solid transparent;
+  pointer-events: none;
+}
+
+.modal-rail::before {
+  border-image: var(--crayon-soft) 8 / 2 / 0 round;
+}
+
+.modal-rail-ink {
+  border-image: var(--crayon-strong) 8 / 2.6 / 0 round;
+  transform: scaleX(var(--rail-progress));
+  transform-origin: left center;
+  transition: transform 280ms var(--ease-out);
+}
+
+.project-modal .modal-rail input {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.project-modal .modal-rail input::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.project-modal .modal-rail input::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.project-modal .modal-rail input::-moz-range-progress {
+  background: transparent;
+}
+
+.project-modal .modal-rail input::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: 7px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 3px var(--paper);
+  transition: transform 140ms var(--ease-out);
+}
+
+.project-modal .modal-rail input::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 3px var(--paper);
+}
+
+.project-modal .modal-rail input:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.project-modal .modal-image-controls .media-slider-count {
+  min-width: 58px;
+  color: var(--ink);
+  font-family: "Plunct", var(--font-main);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-shadow: 0.016em 0 0 currentColor;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-modal .modal-close:hover,
+  .project-modal .modal-image-controls .media-slider-button:hover {
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  .project-modal .modal-image-controls .media-slider-button:first-child:hover,
+  .project-modal .modal-image-controls .media-slider-button:last-child:hover {
+    transform: none;
+  }
+}
+
+/* The photo-editing archive is a tall collage: its frame stands upright. */
+.project-modal-visual .modal-images {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.project-modal-visual .modal-frame {
+  aspect-ratio: 4 / 5;
+  max-height: min(760px, calc(100dvh - 150px));
+}
+
+@media (max-width: 860px) {
+  .project-modal .modal-images {
+    margin: 26px 0 18px;
+  }
+
+  .project-modal .modal-image-controls,
+  .project-modal .modal-image-controls[hidden] {
+    width: 100%;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    gap: 10px;
+  }
+
+  .project-modal .modal-image-controls .media-slider-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .project-modal .modal-image-controls .media-slider-track {
+    gap: 10px;
+  }
+
+  .project-modal-visual .modal-frame {
+    max-height: 70dvh;
+  }
+}
+
+@media (max-width: 640px) {
+  .project-modal .modal-close {
+    min-height: 40px;
+    padding: 8px 13px 7px;
+    font-size: 1.05rem;
+  }
+
+  .modal-layer::before,
+  .modal-layer::after {
+    width: 44px;
+    height: 14px;
+    top: -7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay.active,
+  .modal-overlay.active .project-modal,
+  .modal-frame.is-loading .modal-frame-status {
+    animation: none;
+  }
+
+  .modal-layer,
+  .modal-layer.is-front,
+  .modal-rail-ink {
+    transition: none;
   }
 }

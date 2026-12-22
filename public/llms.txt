@@ -23,6 +23,10 @@ Geinel began competing in robotics and research in seventh grade and now works a
 
 ## Selected projects
 
+- iSkolar Academy (2026) connects student projects and thesis proposals with sponsors and maps Philippine technology business incubators. React, TypeScript, TanStack Start, Hono, PostgreSQL, Leaflet.
+- Seekers Guild Website (2026) presents the student community’s programs and gatherings. Next.js, React, TypeScript, Lenis.
+- Seekers Guild Photo Wall (2026) lets guests share photos from their phones to a live event display. Next.js, TypeScript, Cloudflare Workers, D1, Supabase Storage.
+- Founders Live Manila Voting (2026) lets attendees vote for pitches and organizers publish results. Next.js, TypeScript, Python, FastAPI, Supabase, PostgreSQL.
 - SENTINEL (2026): web-based RFID door-lock access control system for Comfac Global Group. Arduino, C++, MQTT, Next.js, PHP.
 - Packet Capture (2026): cybersecurity CTF platform built in partnership with Macquarie University, Sydney. Next.js, TypeScript, Python, PostgreSQL.
 - SaloMed (2026): healthcare savings and remittance platform for families and OFWs. Presented at Rise In APAC Stellar Hackathon.

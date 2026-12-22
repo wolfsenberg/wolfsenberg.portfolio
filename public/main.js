@@ -3,14 +3,76 @@ document.addEventListener("DOMContentLoaded", () => {
   // Grid and card images load 480/960px thumbnails (npm run assets:thumbs);
   // full-size originals are only fetched by the modal and the photo viewer.
   const thumbWidths = [480, 960];
-  const responsiveImage = (src, sizes) => {
+  const thumbSrcset = (src) => {
     if (!src.startsWith(`${base}/`) || src.startsWith(`${base}/thumbs/`)) return "";
     const stem = src.slice(base.length + 1).replace(/\.[^./]+$/, "");
-    const srcset = thumbWidths.map((width) => `${encodeURI(`${base}/thumbs/${stem}-${width}.webp`)} ${width}w`).join(", ");
-    return `srcset="${srcset}" sizes="${sizes}"`;
+    return thumbWidths.map((width) => `${encodeURI(`${base}/thumbs/${stem}-${width}.webp`)} ${width}w`).join(", ");
+  };
+  const responsiveImage = (src, sizes) => {
+    const srcset = thumbSrcset(src);
+    return srcset ? `srcset="${srcset}" sizes="${sizes}"` : "";
   };
 
   const projectsData = {
+    "iskolar-academy": {
+      title: "iSkolar Academy",
+      year: "2026",
+      discipline: "Education / Student Projects",
+      tech: ["React", "TypeScript", "TanStack Start", "Hono", "PostgreSQL", "Leaflet"],
+      type: "Project",
+      featured: true,
+      fullDescription: "Students share working demos and thesis proposals with potential sponsors. An interactive map helps them find technology business incubators across the Philippines.",
+      images: [
+        { src: "./projects/iskolar_academy/academy1.webp", alt: "iSkolar Academy homepage with student project previews" },
+        { src: "./projects/iskolar_academy/academy2.webp", alt: "Academy launch partners and options for sharing a demo or thesis proposal" },
+        { src: "./projects/iskolar_academy/academy3.webp", alt: "Searchable map of technology business incubators in the Philippines" },
+        { src: "./projects/iskolar_academy/academy4.webp", alt: "Recently published student projects in the Academy showcase" }
+      ]
+    },
+    "seekers-guild-website": {
+      title: "Seekers Guild Website",
+      year: "2026",
+      proofBadge: "I lead this project",
+      discipline: "Community / Web Design",
+      tech: ["Next.js", "React", "TypeScript", "Lenis"],
+      type: "Project",
+      featured: true,
+      fullDescription: "The official site of Seekers Guild, a student-led community in the Philippines. Visitors can explore the guild’s programs and find the next gathering through its Luma calendar.",
+      images: [
+        { src: "./projects/seekersweb/SEEKERS1.webp", alt: "Seekers Guild homepage with a gold compass and an invitation to join a gathering" },
+        { src: "./projects/seekersweb/SEEKERS2.webp", alt: "Introduction to the Seekers Guild student community" },
+        { src: "./projects/seekersweb/SEEKERS3.webp", alt: "Guild programs including Open Table, LockIn Villa and community outreach" },
+        { src: "./projects/seekersweb/SEEKERS4.webp", alt: "Seekers Guild gatherings listed by date and venue" },
+        { src: "./projects/seekersweb/SEEKERS5.webp", alt: "Links to upcoming gatherings, membership information and guild social accounts" }
+      ]
+    },
+    "sg-photowall": {
+      title: "Seekers Guild Photo Wall",
+      year: "2026",
+      proofBadge: "I lead this project",
+      discipline: "Event Photography / Live Display",
+      tech: ["Next.js", "TypeScript", "Cloudflare Workers", "D1", "Supabase Storage"],
+      type: "Project",
+      featured: true,
+      fullDescription: "Guests scan a QR code, take a photo on their phone and choose whether to share it on the venue screen. Organizers can switch from rotating close-ups to a collage of the whole night.",
+      images: [
+        { src: "./projects/sgphotowall/photowall1.webp", alt: "Seekers Guild photo booth welcome screen with an event link field" },
+        { src: "./projects/sgphotowall/photowall2.webp", alt: "Founders Live Manila photo wall showing a collage of guest snapshots" }
+      ]
+    },
+    "flm-voting": {
+      title: "Founders Live Manila Voting",
+      year: "2026",
+      proofBadge: "I lead this project",
+      discipline: "Event Platform / Audience Voting",
+      tech: ["Next.js", "TypeScript", "Python", "FastAPI", "Supabase", "PostgreSQL"],
+      type: "Project",
+      featured: true,
+      fullDescription: "At Founders Live Manila, each checked-in attendee gets one vote for their favorite pitch. Organizers manage the voting window, resolve ties and publish the results.",
+      images: [
+        { src: "./projects/flm_voting/flmv1.webp", alt: "Founders Live Manila voting page with the one-vote rule and Vote now button" }
+      ]
+    },
     sentinel: {
       title: "SENTINEL: A Web-Based RFID Door Lock Access Control System for Comfac Global Group",
       shortTitle: "SENTINEL",
@@ -383,6 +445,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const featuredProjects = document.getElementById("featured-projects");
   const creativeProjects = document.getElementById("creative-projects");
   const projectOrder = [
+    "iskolar-academy",
+    "seekers-guild-website",
+    "sg-photowall",
+    "flm-voting",
     "packet-capture",
     "aws-build-over-nights",
     "sentinel",
@@ -400,12 +466,12 @@ document.addEventListener("DOMContentLoaded", () => {
     "project-talakinesis"
   ];
   const creativeProjectOrder = ["photo-editing-projects"];
-  const teamProjectNumbers = new Set([1, 2, 3, 5, 6, 7, 8, 9, 12, 13, 14, 15]);
+  const soloProjectIds = new Set(["salomed", "surroundsense", "project-zero"]);
   const projectEntries = projectOrder
-    .map((id, index) => {
+    .map((id) => {
       const project = projectsData[id];
       if (!project) return null;
-      project.classification = teamProjectNumbers.has(index + 1) ? "Team Project" : "Solo Project";
+      project.classification = soloProjectIds.has(id) ? "Solo Project" : "Team Project";
       return [id, project];
     })
     .filter(Boolean);
@@ -424,9 +490,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function projectMedia(project) {
     if (project.images.length > 0) {
-      return `<img src="${project.images[0].src}" ${responsiveImage(project.images[0].src, "(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 440px")} alt="${project.images[0].alt}" loading="lazy" decoding="async">`;
+      return `<b class="project-shot"><img src="${project.images[0].src}" ${responsiveImage(project.images[0].src, "(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 440px")} alt="${project.images[0].alt}" loading="lazy" decoding="async"><strong class="project-tag">View project</strong></b>`;
     }
-    return `<span>${projectInitials(project.shortTitle || project.title)}</span>`;
+    return `<span>${projectInitials(project.shortTitle || project.title)}</span><strong class="project-tag">View project</strong>`;
   }
 
   function projectProofBadge(project) {
@@ -448,9 +514,19 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   }
 
+  // Start fetching a project's first picture the moment the visitor reaches
+  // for its card, so it is usually ready by the time the pop-up opens.
+  function warmProjectPicture(card, project) {
+    const warm = () => loadModalPicture(project.images[0]);
+    card.addEventListener("pointerenter", warm, { once: true });
+    card.addEventListener("focus", warm, { once: true });
+    card.addEventListener("touchstart", warm, { once: true, passive: true });
+  }
+
   function renderFeaturedProjects() {
     if (!featuredProjects) return;
 
+    document.getElementById("project-count").textContent = String(projectEntries.length).padStart(2, "0");
     projectEntries.forEach(([id, project], index) => {
         const number = String(index + 1).padStart(3, "0");
         const card = document.createElement("button");
@@ -475,6 +551,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </span>
         `;
         card.addEventListener("click", () => openProjectModal(id));
+        warmProjectPicture(card, project);
         featuredProjects.appendChild(card);
       });
   }
@@ -509,11 +586,36 @@ document.addEventListener("DOMContentLoaded", () => {
         </span>
       `;
       card.addEventListener("click", () => openProjectModal(id));
+      warmProjectPicture(card, project);
       creativeProjects.appendChild(card);
     });
   }
 
   renderCreativeProjects();
+
+  // Each screenshot box takes the picture's own shape, so the paper tag sits
+  // on the picture's corner. The shape is set once, when the picture arrives;
+  // after that CSS keeps it right at every width with no script and no layout
+  // reads. Until then the box holds a 16:9 placeholder, so nothing jumps.
+  function settleShot(img) {
+    const shot = img.parentElement;
+    if (img.naturalWidth && img.naturalHeight) {
+      shot.style.setProperty("--shot-ratio", (img.naturalWidth / img.naturalHeight).toFixed(4));
+      shot.classList.add("is-ready");
+    } else {
+      shot.classList.add("is-missing");
+    }
+  }
+
+  document.querySelectorAll(".project-shot img").forEach((img) => {
+    if (img.complete) {
+      settleShot(img);
+      return;
+    }
+    img.addEventListener("load", () => settleShot(img), { once: true });
+    img.addEventListener("error", () => settleShot(img), { once: true });
+  });
+
 
   const fieldNotesGrid = document.getElementById("field-notes-grid");
   const fieldFrames = [
@@ -626,6 +728,35 @@ document.addEventListener("DOMContentLoaded", () => {
     const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
     const smoothStep = (value) => value * value * (3 - 2 * value);
 
+    // Pictures start grey and colour in as they reach the reading line.
+    const toneSteps = new WeakMap();
+    const setTone = (target, progress) => {
+      // Pictures start grey in CSS, so an unwritten picture is at step 0.
+      if ((toneSteps.get(target) ?? 0) === progress) return;
+      toneSteps.set(target, progress);
+      target.style.setProperty("--tone-gray", (1 - progress).toFixed(3));
+      target.style.setProperty("--tone-contrast", (1.04 - progress * 0.04).toFixed(3));
+    };
+
+    // Only pictures within a screen of the viewport are measured on scroll.
+    const nearTones = new Set();
+    if ("IntersectionObserver" in window) {
+      const toneObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            nearTones.add(entry.target);
+          } else {
+            nearTones.delete(entry.target);
+            setTone(entry.target, 0);
+          }
+        });
+        scheduleScrollStateUpdate();
+      }, { rootMargin: "100% 0px" });
+      toneTargets.forEach((target) => toneObserver.observe(target));
+    } else {
+      toneTargets.forEach((target) => nearTones.add(target));
+    }
+
     const setActiveSection = (activeSection) => {
       scrollSections.forEach((section) => {
         section.classList.toggle("section-active", section === activeSection);
@@ -666,7 +797,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (nearestSection) setActiveSection(nearestSection);
 
-      toneTargets.forEach((target) => {
+      // Read every rect first, then write, so the browser lays out once per
+      // frame. Only pictures near the screen are measured, and a value is
+      // written only when its rounded step changes, so idle pictures cost
+      // nothing while scrolling.
+      const toneUpdates = [];
+      nearTones.forEach((target) => {
         const rect = target.getBoundingClientRect();
         const visibleHeight = Math.max(0, Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0));
         const enoughVisible = visibleHeight > Math.min(rect.height, viewportHeight) * 0.08;
@@ -679,13 +815,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const rawProgress = enoughVisible ? clamp(1 - distance / imageFadeRange, 0, 1) : 0;
-        const progress = smoothStep(rawProgress);
-        const gray = 1 - progress;
-        const contrast = 1.04 - progress * 0.04;
-
-        target.style.setProperty("--tone-gray", gray.toFixed(3));
-        target.style.setProperty("--tone-contrast", contrast.toFixed(3));
+        toneUpdates.push([target, Math.round(smoothStep(rawProgress) * 40) / 40]);
       });
+
+      toneUpdates.forEach(([target, progress]) => setTone(target, progress));
     };
 
     refreshIndexActiveState = updateScrollState;
@@ -708,7 +841,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalClassification = document.getElementById("modal-classification");
   const modalTechs = document.getElementById("modal-techs");
   const modalImagesContainer = document.getElementById("modal-images-container");
-  const modalImage = document.getElementById("modal-image");
+  const modalFrame = document.getElementById("modal-frame");
+  const modalLayers = modalFrame ? Array.from(modalFrame.querySelectorAll(".modal-layer")) : [];
+  const modalFrameStatus = document.getElementById("modal-frame-status");
+  const modalRail = document.getElementById("modal-rail");
   const modalImageControls = document.getElementById("modal-image-controls");
   const modalPrev = document.getElementById("modal-prev");
   const modalNext = document.getElementById("modal-next");
@@ -743,6 +879,15 @@ document.addEventListener("DOMContentLoaded", () => {
   let modalTouchStartTime = 0;
   let modalTouchHandledUntil = 0;
   const modalAutoplayDelay = 5400;
+  let modalFrontLayer = 0;
+  let modalLoadToken = 0;
+  let modalLoadingTimer = 0;
+  let modalFetchTimer = 0;
+  let modalShownIndex = -1;
+  // Pictures the pop-up has fetched and decoded, by source, so each is only
+  // ever downloaded once and a picture seen before shows instantly.
+  const modalPictures = new Map();
+  const modalPictureSizes = "(max-width: 900px) 100vw, 800px";
   const modalReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function formatImageCount(index, total) {
@@ -896,7 +1041,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!canAutoplayModalImages()) return;
 
     modalAutoplayTimer = window.setTimeout(() => {
-      moveModalImage(1, { source: "auto" });
+      // Never move on from a picture the visitor has not seen yet.
+      if (modalShownIndex === currentImageIndex) moveModalImage(1, { source: "auto" });
       scheduleModalAutoplay();
     }, modalAutoplayDelay);
   }
@@ -913,35 +1059,149 @@ document.addEventListener("DOMContentLoaded", () => {
     scheduleModalAutoplay();
   }
 
-  function updateModalImage(options = {}) {
-    if (!modalImage || !modalImageCount || currentProjectImages.length === 0) return;
-    const image = currentProjectImages[currentImageIndex];
-    modalImage.src = image.src;
-    modalImage.alt = image.alt;
-    modalImageCount.textContent = formatImageCount(currentImageIndex, currentProjectImages.length);
-    if (modalImageSlider) {
-      modalImageSlider.max = String(currentProjectImages.length);
-      modalImageSlider.value = String(currentImageIndex + 1);
-      modalImageSlider.style.setProperty("--slider-progress", `${(currentImageIndex / Math.max(currentProjectImages.length - 1, 1)) * 100}%`);
-    }
-    if (options.animate && !modalReducedMotion.matches) {
-      modalImage.animate(
-        [
-          { opacity: 0.76, transform: "translateY(2px)" },
-          { opacity: 1, transform: "translateY(0)" }
-        ],
-        {
-          duration: 220,
-          easing: "cubic-bezier(0.23, 1, 0.32, 1)"
+  // Fetch and decode a picture off screen. Resolves with the address that
+  // loaded and the picture's shape, or null when it could not be loaded. A missing thumbnail
+  // falls back to the original file.
+  function loadModalPicture(image) {
+    if (!image) return Promise.resolve(null);
+    if (modalPictures.has(image.src)) return modalPictures.get(image.src);
+
+    const request = new Promise((resolve) => {
+      const picture = new Image();
+      const thumbs = thumbSrcset(image.src);
+      let triedOriginal = !thumbs;
+      picture.decoding = "async";
+      picture.onload = () => {
+        const shown = {
+          address: picture.currentSrc || picture.src,
+          ratio: picture.naturalWidth && picture.naturalHeight ? picture.naturalWidth / picture.naturalHeight : 16 / 9
+        };
+        const decoded = typeof picture.decode === "function" ? picture.decode() : Promise.resolve();
+        decoded.catch(() => {}).then(() => resolve(shown));
+      };
+      picture.onerror = () => {
+        if (triedOriginal) {
+          modalPictures.delete(image.src);
+          resolve(null);
+          return;
         }
-      );
+        triedOriginal = true;
+        picture.removeAttribute("srcset");
+        picture.removeAttribute("sizes");
+        picture.src = image.src;
+      };
+      if (thumbs) {
+        picture.sizes = modalPictureSizes;
+        picture.srcset = `${thumbs}, ${encodeURI(image.src)} 1800w`;
+      }
+      picture.src = image.src;
+    });
+
+    modalPictures.set(image.src, request);
+    return request;
+  }
+
+  function preloadModalNeighbours() {
+    const total = currentProjectImages.length;
+    if (total < 2) return;
+    loadModalPicture(currentProjectImages[(currentImageIndex + 1) % total]);
+    loadModalPicture(currentProjectImages[(currentImageIndex - 1 + total) % total]);
+  }
+
+  function setModalFrameState(state) {
+    if (!modalFrame) return;
+    modalFrame.classList.toggle("is-loading", state === "loading");
+    modalFrame.classList.toggle("is-missing", state === "missing");
+    if (modalFrameStatus) modalFrameStatus.textContent = state === "missing" ? "Image unavailable" : "Loading";
+  }
+
+  function clearModalLayers() {
+    modalFrontLayer = 0;
+    modalShownIndex = -1;
+    window.clearTimeout(modalLoadingTimer);
+    window.clearTimeout(modalFetchTimer);
+    setModalFrameState("ready");
+    modalLayers.forEach((layer) => {
+      const picture = layer.querySelector("img");
+      layer.classList.remove("is-front");
+      layer.setAttribute("aria-hidden", "true");
+      picture.removeAttribute("src");
+      picture.alt = "";
+    });
+  }
+
+  // The counter and slider move at once; the picture changes only when the
+  // new one is decoded, then cross-fades over the old one. A slow picture
+  // shows a quiet "Loading" note after a moment instead of a blank frame,
+  // and a quick run of clicks only ever shows the last picture asked for.
+  function updateModalImage() {
+    if (!modalFrame || !modalImageCount || currentProjectImages.length === 0) return;
+    const image = currentProjectImages[currentImageIndex];
+    const total = currentProjectImages.length;
+    modalImageCount.textContent = formatImageCount(currentImageIndex, total);
+    if (modalImageSlider) {
+      modalImageSlider.max = String(total);
+      modalImageSlider.value = String(currentImageIndex + 1);
     }
+    modalRail?.style.setProperty("--rail-progress", (currentImageIndex / Math.max(total - 1, 1)).toFixed(4));
+
+    const token = ++modalLoadToken;
+    window.clearTimeout(modalLoadingTimer);
+    window.clearTimeout(modalFetchTimer);
+    modalLoadingTimer = window.setTimeout(() => {
+      if (token === modalLoadToken) setModalFrameState("loading");
+    }, 160);
+
+    // A picture not fetched yet waits a beat before downloading, so a fast
+    // run of clicks only downloads the picture the visitor stops on.
+    if (modalPictures.has(image.src)) {
+      showModalPicture(image, token);
+    } else {
+      modalFetchTimer = window.setTimeout(() => {
+        if (token === modalLoadToken) showModalPicture(image, token);
+      }, 90);
+    }
+  }
+
+  function showModalPicture(image, token) {
+    loadModalPicture(image).then((shown) => {
+      if (token !== modalLoadToken) return;
+      window.clearTimeout(modalLoadingTimer);
+
+      if (!shown) {
+        setModalFrameState("missing");
+        modalLayers.forEach((layer) => layer.classList.remove("is-front"));
+        return;
+      }
+
+      setModalFrameState("ready");
+      const front = modalLayers[modalFrontLayer];
+      const back = modalLayers[1 - modalFrontLayer];
+      const frontPicture = front.querySelector("img");
+      const backPicture = back.querySelector("img");
+      if (front.classList.contains("is-front") && frontPicture.getAttribute("src") === shown.address) {
+        frontPicture.alt = image.alt;
+      } else {
+        // Each picture is its own taped print, cut to the picture's shape.
+        back.style.setProperty("--photo-ratio", shown.ratio.toFixed(4));
+        backPicture.src = shown.address;
+        backPicture.alt = image.alt;
+        back.removeAttribute("aria-hidden");
+        back.classList.add("is-front");
+        front.classList.remove("is-front");
+        front.setAttribute("aria-hidden", "true");
+        frontPicture.alt = "";
+        modalFrontLayer = 1 - modalFrontLayer;
+      }
+      modalShownIndex = currentImageIndex;
+      preloadModalNeighbours();
+    });
   }
 
   function moveModalImage(direction, options = {}) {
     if (currentProjectImages.length === 0) return;
     currentImageIndex = (currentImageIndex + direction + currentProjectImages.length) % currentProjectImages.length;
-    updateModalImage({ animate: true });
+    updateModalImage();
     if (options.source !== "auto") scheduleModalAutoplay();
   }
 
@@ -999,11 +1259,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (currentProjectImages.length > 0) {
       modalImagesContainer.hidden = false;
       modalImageControls.hidden = currentProjectImages.length < 2;
+      clearModalLayers();
       updateModalImage();
     } else {
       modalImagesContainer.hidden = true;
-      modalImage.removeAttribute("src");
-      modalImage.alt = "";
+      modalLoadToken++;
+      clearModalLayers();
     }
 
     if (project.note) {
@@ -1046,7 +1307,7 @@ document.addEventListener("DOMContentLoaded", () => {
   modalImageSlider?.addEventListener("input", () => {
     if (currentProjectImages.length === 0) return;
     currentImageIndex = Math.min(Math.max(Number(modalImageSlider.value) - 1, 0), currentProjectImages.length - 1);
-    updateModalImage({ animate: true });
+    updateModalImage();
     scheduleModalAutoplay();
   });
   modalImagesContainer?.addEventListener("pointerenter", pauseModalAutoplay);
@@ -1086,7 +1347,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (Date.now() < modalTouchHandledUntil || currentProjectImages.length < 2) return;
     if (event.target instanceof Element && event.target.closest(".modal-image-controls")) return;
 
-    const direction = getImageEdgeDirection(modalImage, event.clientX);
+    const direction = getImageEdgeDirection(modalFrame, event.clientX);
     if (!direction) return;
 
     event.preventDefault();
@@ -1094,7 +1355,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   modalImagesContainer?.addEventListener("pointermove", (event) => {
     if (currentProjectImages.length < 2 || event.pointerType === "touch") return;
-    setImageEdgeCursor(modalImagesContainer, modalImage, event.clientX);
+    setImageEdgeCursor(modalImagesContainer, modalFrame, event.clientX);
   });
   modalImagesContainer?.addEventListener("pointerleave", () => {
     modalImagesContainer.classList.remove("is-prev-zone", "is-next-zone");
