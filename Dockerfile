@@ -11,6 +11,7 @@ COPY public/index.html ./public/
 COPY public/main.js ./public/
 COPY public/styles.css ./public/
 COPY public/fonts/ ./public/fonts/
+COPY public/paper/ ./public/paper/
 
 EXPOSE 8080
 CMD ["node", "server.js"]

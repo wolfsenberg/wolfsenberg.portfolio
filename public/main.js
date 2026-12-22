@@ -437,7 +437,8 @@ document.addEventListener("DOMContentLoaded", () => {
       window.requestAnimationFrame(updateTopReturnVisibility);
     }
 
-    updateTopReturnVisibility();
+    // Reading the scroll position forces a layout, so wait for the first frame.
+    requestTopReturnUpdate();
     window.addEventListener("scroll", requestTopReturnUpdate, { passive: true });
     window.addEventListener("resize", requestTopReturnUpdate);
   }
@@ -743,6 +744,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if ("IntersectionObserver" in window) {
       const toneObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
+          entry.target.classList.toggle("is-toning", entry.isIntersecting);
           if (entry.isIntersecting) {
             nearTones.add(entry.target);
           } else {
@@ -828,7 +830,9 @@ document.addEventListener("DOMContentLoaded", () => {
       scrollStateFrame = window.requestAnimationFrame(updateScrollState);
     };
 
-    updateScrollState();
+    // First run on the next frame, after the browser's own first layout,
+    // instead of forcing a whole-page layout in the middle of start-up.
+    scheduleScrollStateUpdate();
     window.addEventListener("scroll", scheduleScrollStateUpdate, { passive: true });
     window.addEventListener("resize", scheduleScrollStateUpdate);
   }

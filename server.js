@@ -209,8 +209,9 @@ app.use(
     index: false,
     maxAge: process.env.NODE_ENV === "production" ? "1h" : 0,
     setHeaders: (res, filePath) => {
-      // Fonts never change under the same name: let browsers keep them.
-      if (filePath.endsWith(".woff2")) {
+      // Fonts and the paper textures never change under the same name:
+      // let browsers keep them.
+      if (filePath.endsWith(".woff2") || filePath.includes(`${path.sep}paper${path.sep}`)) {
         res.setHeader("Cache-Control", "public, max-age=2592000, immutable");
       }
     }
